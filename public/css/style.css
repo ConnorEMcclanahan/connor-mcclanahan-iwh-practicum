@@ -1,13 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap');
 
+/* Palette and type lifted from connormcclanahan.com (styles/style.css). */
 :root {
-    --page-bg: #f6f7f9;
-    --card-bg: #ffffff;
-    --border: #e5e7eb;
-    --text: #1f2937;
-    --muted: #4b5563;
-    --accent: #ff5c35;
-    --accent-dark: #e04a24;
+    --color-accent: #6E07F3;
+    --color-accent-strong: #5206b8;
+    --color-accent-light: #9a53ff;
+    --color-accent-rgb: 110, 7, 243;
+    --color-bg: #000000;
+    --color-surface: #101010;
+    --color-surface-raised: #161616;
+    --color-text: #ffffff;
+    --color-text-muted: #b8b8b8;
+    --color-text-faint: #999999;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-strong: rgba(255, 255, 255, 0.14);
+    --font-sans: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
+    --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
 }
 
 *,
@@ -16,45 +24,92 @@
     box-sizing: border-box;
 }
 
+html {
+    background-color: var(--color-bg);
+    color-scheme: dark;
+}
+
 body {
+    position: relative;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 2.5rem 1.5rem 4rem;
-    background-color: var(--page-bg);
-    color: var(--text);
-    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    padding: 3.5rem 1.5rem 5rem;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Soft violet glow bleeding down from the top, like the portfolio hero. */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% -15%, rgba(var(--color-accent-rgb), 0.28), transparent 55%);
+}
+
+::selection {
+    background: rgba(var(--color-accent-rgb), 0.55);
+    color: #ffffff;
 }
 
 h1 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.65rem, 2.2vw, 2rem);
+    margin: 0 0 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-accent-light);
+    text-shadow: 0 0 38px rgba(var(--color-accent-rgb), 0.35);
 }
 
 a {
-    color: var(--accent);
+    color: var(--color-accent-light);
     text-decoration: none;
 }
 
 a:hover,
-a:focus {
-    text-decoration: underline;
+a:focus-visible {
+    color: #ffffff;
 }
 
 .table-link {
-    margin: 0 0 1.25rem;
-    font-weight: 500;
+    margin: 0 0 1.75rem;
+}
+
+.table-link a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background-color: rgba(var(--color-accent-rgb), 0.16);
+    border: 1px solid rgba(var(--color-accent-rgb), 0.55);
+    border-radius: 999px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.table-link a:hover,
+.table-link a:focus-visible {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent-light);
+    box-shadow: 0 0 26px rgba(var(--color-accent-rgb), 0.45);
+    transform: translateY(-1px);
+    text-decoration: none;
 }
 
 .table-wrapper {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.05);
     overflow-x: auto;
+    background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface));
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(var(--color-accent-rgb), 0.08);
 }
 
 .table {
@@ -65,37 +120,36 @@ a:focus {
 
 .table th,
 .table td {
-    padding: 0.85rem 1rem;
+    padding: 1rem 1.25rem;
     text-align: left;
     vertical-align: top;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .table th {
-    background-color: #f8fafc;
-    border-bottom: 1px solid #d7dbe0;
-    color: var(--muted);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
 .table td {
+    color: var(--color-text-muted);
     font-size: 0.95rem;
 }
 
 .table th:nth-child(1),
 .table td:nth-child(1) {
     width: 16%;
-    font-weight: 500;
 }
 
 .table th:nth-child(2),
 .table td:nth-child(2) {
     width: 48%;
-    color: var(--muted);
 }
 
 .table th:nth-child(3),
@@ -108,12 +162,17 @@ a:focus {
     width: 16%;
 }
 
+.table td:nth-child(1) {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
 .table tbody tr:nth-child(even) {
-    background-color: #fbfbfc;
+    background-color: rgba(255, 255, 255, 0.02);
 }
 
 .table tbody tr:hover {
-    background-color: #fff7f4;
+    background-color: rgba(var(--color-accent-rgb), 0.12);
 }
 
 .table tbody tr:last-child td {
@@ -121,27 +180,32 @@ a:focus {
 }
 
 .empty {
-    padding: 1.25rem 1rem;
-    background-color: var(--card-bg);
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    color: var(--muted);
+    padding: 1.5rem;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: 20px;
 }
 
 .form-wrapper {
     max-width: 640px;
     margin: 0 auto;
     padding: 2rem;
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.05);
+    background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface));
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(var(--color-accent-rgb), 0.08);
 }
 
 .form-wrapper form label {
     display: block;
-    margin: 1.1rem 0 0.35rem;
-    font-weight: 500;
+    margin: 1.2rem 0 0.45rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 .form-wrapper form label:first-of-type {
@@ -152,16 +216,22 @@ input[type="text"],
 textarea,
 select {
     width: 100%;
-    padding: 0.6rem 0.75rem;
+    padding: 0.7rem 0.9rem;
     font: inherit;
-    color: var(--text);
-    background-color: #ffffff;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
+    color: var(--color-text);
+    background-color: #0a0a0a;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-faint);
 }
 
 textarea {
-    min-height: 120px;
+    min-height: 130px;
     resize: vertical;
 }
 
@@ -169,38 +239,51 @@ input[type="text"]:focus,
 textarea:focus,
 select:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(255, 92, 53, 0.15);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(var(--color-accent-rgb), 0.25);
 }
 
 input[type="submit"] {
-    margin-top: 1.25rem;
-    padding: 0.65rem 1.25rem;
+    margin-top: 1.6rem;
+    padding: 0.7rem 1.6rem;
     font: inherit;
-    font-weight: 500;
+    font-weight: 600;
     color: #ffffff;
-    background-color: var(--accent);
+    background-color: var(--color-accent);
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
     cursor: pointer;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 input[type="submit"]:hover,
-input[type="submit"]:focus {
-    background-color: var(--accent-dark);
+input[type="submit"]:focus-visible {
+    background-color: var(--color-accent-strong);
+    box-shadow: 0 0 26px rgba(var(--color-accent-rgb), 0.45);
+    transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .table-link a,
+    input[type="submit"],
+    input[type="text"],
+    textarea,
+    select {
+        transition: none;
+    }
 }
 
 @media (max-width: 640px) {
     body {
-        padding: 1.5rem 1rem 3rem;
+        padding: 2rem 1rem 3.5rem;
     }
 
     .form-wrapper {
-        padding: 1.25rem;
+        padding: 1.35rem;
     }
 
     .table th,
     .table td {
-        padding: 0.65rem 0.75rem;
+        padding: 0.75rem 0.9rem;
     }
 }
