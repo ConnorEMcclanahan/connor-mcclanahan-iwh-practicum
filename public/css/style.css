@@ -55,4 +55,74 @@ input[type="submit"] {
     border: none;
     padding: .375rem 1rem;
     margin-top: 10px;
+
+.table-link {
+    margin: 0 1rem 1rem;
+}
+
+.table-link a {
+    color: #ff5c35;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.table-link a:hover {
+    text-decoration: underline;
+}
+
+.table {
+    width: calc(100% - 2rem);
+    margin: 0 1rem 2rem;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    border: solid 1px lightgrey;
+    padding: .5rem .75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.table th {
+    background-color: #f4f4f4;
+    font-weight: 500;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.empty {
+    margin: 0 1rem;
+}
+
+textarea,
+select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+    padding: .25rem;
+    font-size: inherit;
+    border: solid 1px #cccccc;
+    border-radius: 4px;
+}
+
+input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    border: solid 1px #cccccc;
+    border-radius: 4px;
+}
+
+.form-wrapper label {
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+input[type="submit"] {
+    cursor: pointer;
+}
+
 }
