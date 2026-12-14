@@ -31,3 +31,12 @@ ___
 - All work must be your own. During the grading process we will check the revision history. Submissions that do not meet this requirement will not be considered.
 - You must have at least two new routes in your index.js file and one new pug template for the homepage.
 - You must create a developer test account and link to it in your README.md file. Submissions that do not meet this requirement will not be considered.
+
+## Running locally
+1. Install dependencies with `npm install`.
+2. Create a `.env` file in the project root (it is gitignored) containing:
+   - `HUBSPOT_ACCESS_TOKEN` — the access token for the test-account service key described above.
+   - `HUBSPOT_OBJECT_TYPE` — `2-258321336`, the Video Game Character object type.
+   - `PORT` — optional, defaults to `3000`.
+3. Start the app with `npm start`, or `node index.js`.
+4. Open [http://localhost:3000](http://localhost:3000) to view the table, then use the "Add to this table" link to create a record.
