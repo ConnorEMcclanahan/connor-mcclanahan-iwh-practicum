@@ -1,0 +1,27 @@
+doctype html
+html
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        h1 Video Game Characters
+        p.table-link
+            a(href="/update-cobj") Add to this table
+        if data && data.length
+            table.table
+                thead
+                    tr
+                        th Name
+                        th Bio
+                        th Franchise
+                        th Role
+                tbody
+                    each record in data
+                        tr
+                            td= record.properties.name
+                            td= record.properties.bio
+                            td= record.properties.franchise
+                            td= record.properties.role
+        else
+            p.empty No video game characters yet. Use the link above to add the first one.
