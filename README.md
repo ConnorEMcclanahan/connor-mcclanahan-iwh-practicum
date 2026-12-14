@@ -4,13 +4,18 @@ This repository is for the Integrating With HubSpot I: Foundations course. This 
 
 To read the full directions, please go to the [practicum instructions](https://app.hubspot.com/academy/l/tracks/1092124/1093824/5493?language=en).
 
-**Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/l/objects/${custom-obj-number}/views/all/list
+**Custom object list view (developer test account `149997376`):** https://app-eu1.hubspot.com/contacts/149997376/objects/2-258321336/views/all/list
+
+## Custom object
+This practicum uses a custom object called **Video Game Character** (`video_game_character`, object type `2-258321336`) with four properties: `name` (Name, string), `bio` (Bio, multi-line text), `franchise` (Franchise, string), and `role` (Role, string). It is associated with the standard **Contact** object, and the app reads and writes records through the HubSpot CRM v3 objects API.
+
+> **Note on credentials:** HubSpot retired the creation of new legacy private apps on 2026-10-26, so this project authenticates with an equivalent-scope **Service Key** named `Connor's Practicum Private App` (`crm.schemas.custom`, `crm.objects.custom`, `crm.objects.contacts` — read and write). The key lives in `.env`, which is gitignored; no token is committed to this repository.
 
 ___
 ## Tips:
 - Commit to your repository often. Even if you make small tweaks to your code, it’s best to be committing to your repository frequently.
 - The subject of the custom object is up to you. Feel free to get creative!
-- Please create a test account and include your private app access token in your repo.
+- Create a developer test account, and keep its access token out of this repository (use the gitignored `.env` file).
 - Ensure you re-merge any working branches into the main branch.
 - DO NOT ADD YOUR PRIVATE APP TOKEN TO YOUR REPOSITORY. 
 
