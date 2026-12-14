@@ -1,0 +1,26 @@
+doctype html
+html
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        h1 Add a Video Game Character
+        p.table-link
+            a(href="/") Return to the homepage
+        .form-wrapper
+            form(action="/update-cobj", method="POST")
+                label(for="name") Name
+                input(type="text", id="name", name="name", required)
+                label(for="bio") Bio
+                textarea(id="bio", name="bio", rows="4")
+                label(for="franchise") Franchise
+                input(type="text", id="franchise", name="franchise")
+                label(for="role") Role
+                select(id="role", name="role")
+                    option(value="") Choose a role
+                    option(value="Protagonist") Protagonist
+                    option(value="Antagonist") Antagonist
+                    option(value="Supporting") Supporting
+                    option(value="NPC") NPC
+                input(type="submit", value="Add character")
